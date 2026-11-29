@@ -32,6 +32,10 @@ const APP_ORIGINS = [PROD_APP, 'https://triple-moon-goddess-dev.web.app'];
 // event list from events.html. One named origin, never '*' (ZAP 10098).
 const APP_READABLE_PAGES = ['/events.html', '/events'];
 
+// Where GitHub Pages publishes the Clean Vibe tool's own pages. The only outside
+// address a redirect may point to.
+const CLEAN_VIBE_PAGES = 'https://triple-moon-goddess.github.io/clean-vibe';
+
 // Addresses from the old site that Google still crawls (Search Console "Not found
 // (404)", 2026-11-15), sent for good to the closest current page so none is left
 // as a 404 (Lisa, 2026-11-15: fix every Search Console error).
@@ -48,6 +52,14 @@ const OLD_PAGE_REDIRECTS = [
   // warning (Lisa, 2026-11-19: so real notices are never ignored).
   { source: '/home', destination: '/' },
   { source: '/home/', destination: '/' },
+  // Clean Vibe's pages (repo Triple-Moon-Goddess/clean-vibe) are published by GitHub
+  // Pages, not by this site. While triplemoongoddess.com was on GitHub Pages they were
+  // served at /clean-vibe/…, and Google still crawls those addresses (Search Console
+  // "Not found (404)", /clean-vibe/blog.html, failed 2026-11-27). They go to the pages'
+  // own address. GitHub Pages must stay OFF for this repo: with it on, GitHub sends
+  // CLEAN_VIBE_PAGES back here and the two redirects loop.
+  { source: '/clean-vibe', destination: `${CLEAN_VIBE_PAGES}/` },
+  { source: '/clean-vibe/:page*', destination: `${CLEAN_VIBE_PAGES}/:page` },
 ];
 
 // Outside hosts the site may load, by CSP directive. Adding one is a deliberate edit.
@@ -225,4 +237,4 @@ function main(argv) {
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
 
-module.exports = { inspect, buildConfig, minifyScripts, sha, pages, ALLOWED, PROD_APP, APP_ORIGINS, APP_READABLE_PAGES, OLD_PAGE_REDIRECTS };
+module.exports = { inspect, buildConfig, minifyScripts, sha, pages, ALLOWED, PROD_APP, APP_ORIGINS, APP_READABLE_PAGES, OLD_PAGE_REDIRECTS, CLEAN_VIBE_PAGES };
