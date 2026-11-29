@@ -6,7 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const assert = require('assert');
-const { buildConfig, PROD_APP, OLD_PAGE_REDIRECTS } = require('./build-config.cjs');
+const { buildConfig, PROD_APP, OLD_PAGE_REDIRECTS, CLEAN_VIBE_PAGES } = require('./build-config.cjs');
 
 const DEV_APP = 'https://triple-moon-goddess-dev.web.app';
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'tmg-site-'));
@@ -56,9 +56,11 @@ test('old-site addresses are permanent (301) redirects to a page the site builds
     { source: '/legal/PRIVACY_CHANGELOG.html', destination: '/privacy.html', type: 301 },
     { source: '/home', destination: '/', type: 301 },
     { source: '/home/', destination: '/', type: 301 },
+    { source: '/clean-vibe', destination: 'https://triple-moon-goddess.github.io/clean-vibe/', type: 301 },
+    { source: '/clean-vibe/:page*', destination: 'https://triple-moon-goddess.github.io/clean-vibe/:page', type: 301 },
   ]);
   const repo = path.join(__dirname, '..');
-  for (const r of OLD_PAGE_REDIRECTS) {
+  for (const r of OLD_PAGE_REDIRECTS.filter((x) => x.destination.startsWith('/'))) {
     const page = r.destination === '/' ? '/index.html' : r.destination;
     assert.ok(fs.existsSync(path.join(repo, page)), `${r.destination} is not a page in the repo`);
   }
@@ -68,6 +70,23 @@ test('every old address Search Console reported as 404 (2026-11-15) now redirect
   const reported = ['/practitioner', '/oracle', '/relationship', '/astrology', '/naLogImpressions', '/tarot', '/legal/PRIVACY_CHANGELOG.html'];
   const sources = OLD_PAGE_REDIRECTS.map((r) => r.source);
   for (const u of reported) assert.ok(sources.includes(u), `${u} still 404s`);
+});
+
+test('the Clean Vibe addresses Search Console reported as 404 (2026-11-27) go to Clean Vibe\'s own pages, and nowhere else outside the site', () => {
+  assert.strictEqual(CLEAN_VIBE_PAGES, 'https://triple-moon-goddess.github.io/clean-vibe');
+  const outside = OLD_PAGE_REDIRECTS.filter((r) => !r.destination.startsWith('/'));
+  assert.deepStrictEqual(outside.map((r) => r.source), ['/clean-vibe', '/clean-vibe/:page*']);
+  for (const r of outside) assert.ok(r.destination.startsWith(`${CLEAN_VIBE_PAGES}/`), `${r.source} leaves the site for ${r.destination}`);
+  // No other host can hide behind a leading slash.
+  for (const r of OLD_PAGE_REDIRECTS) assert.ok(!r.destination.startsWith('//'), `${r.destination} is another host`);
+  // /clean-vibe/blog.html is the address that failed; :page carries "blog.html" across.
+  const deep = OLD_PAGE_REDIRECTS.find((r) => r.source === '/clean-vibe/:page*');
+  assert.strictEqual(deep.destination.replace(':page', 'blog.html'), 'https://triple-moon-goddess.github.io/clean-vibe/blog.html');
+});
+
+test('this repo holds no clean-vibe page of its own for the redirect to hide', () => {
+  const tracked = require('child_process').execFileSync('git', ['ls-files', 'clean-vibe', 'clean-vibe.html'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).trim();
+  assert.strictEqual(tracked, '');
 });
 
 test('a redirect never shadows a live page', () => {
