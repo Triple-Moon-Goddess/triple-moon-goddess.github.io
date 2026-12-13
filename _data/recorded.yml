@@ -10,6 +10,12 @@
 # the visitor presses play. Each video needs its thumbnail saved as
 # assets/video-thumbs/<youtube_id>.jpg (from https://i.ytimg.com/vi/<id>/maxresdefault.jpg).
 
+- title: "Dublin Talk"
+  youtube_id: "d7cfaqDzlyg"
+  date: "2026-12-12"
+  time: "11 AM"
+  location: "Soul Search Dublin Expo"
+
 - title: "Palo Alto Talk"
   youtube_id: "rJnqR1Eu82M"
   date: "2026-11-07"
