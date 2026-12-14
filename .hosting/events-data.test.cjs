@@ -68,8 +68,8 @@ test('the six 2027 SoulSearch booth weekends are listed, matching the Dublin 202
   ];
   for (const [sat, sun, city] of weekends) {
     [sat, sun].forEach((date, i) => {
-      const found = events.filter((e) => e.date === date);
-      assert.strictEqual(found.length, 1, `${date}: expected one record, found ${found.length}`);
+      const found = events.filter((e) => e.date === date && e.type === 'expo');
+      assert.strictEqual(found.length, 1, `${date}: expected one booth record, found ${found.length}`);
       assert.deepStrictEqual(found[0], {
         ...dublin,
         title: `Booth — Day ${i + 1}`,
@@ -79,7 +79,17 @@ test('the six 2027 SoulSearch booth weekends are listed, matching the Dublin 202
       });
     });
   }
-  assert.strictEqual(events.filter((e) => e.date.startsWith('2027-')).length, 12);
+  assert.strictEqual(events.filter((e) => e.date.startsWith('2027-') && e.type === 'expo').length, 12);
+});
+
+test('the Rohnert Park 2027 talk is the Sunday 4 PM speaker slot, matching the 2026 talk records', () => {
+  const talk2026 = events.find((e) => e.type === 'keynote' && e.date === '2026-09-19');
+  assert.ok(talk2026, 'Rohnert Park 2026 talk missing');
+  const talks = events.filter((e) => e.type === 'keynote' && e.date === '2027-01-17');
+  assert.strictEqual(talks.length, 1, `2027-01-17: expected one talk, found ${talks.length}`);
+  assert.strictEqual(weekday(talks[0].date), 0, '2027-01-17 is not a Sunday');
+  assert.deepStrictEqual(talks[0], { ...talk2026, date: '2027-01-17', notes: 'Sunday 4 PM speaker slot.' });
+  assert.strictEqual(events.filter((e) => e.date.startsWith('2027-') && e.type === 'keynote').length, 1);
 });
 
 console.log(`\n${passed} passed`);
