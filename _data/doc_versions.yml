@@ -6,6 +6,9 @@
 # suffix (b, c, ...) for a further version in the same month.
 
 security:
+  - version: v2026-12b
+    date: December 14, 2026
+    summary: The administrator's list of Transit Journal beta testers is named among the lists that show email addresses without a recorded reason. The sign-in alert is described as firing only when Google's sign-in keys cannot be reached.
   - version: v2026-12a
     date: December 11, 2026
     summary: "The daily attack on production is scheduled four times a day and run again after a failed or unfinished attempt; a day with no attack is emailed as a failure; a post-release attack that cannot finish also emails an alert; the weekly report counts the days the daily attack passed, failed or did not run."
