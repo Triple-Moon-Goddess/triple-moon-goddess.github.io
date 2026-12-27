@@ -45,6 +45,7 @@
   .tier:nth-child(5) { animation-delay: 1.6s; }
   .tier:nth-child(6) { animation-delay: 1.75s; }
   .tier:nth-child(7) { animation-delay: 1.9s; }
+  .tier[id] { scroll-margin-top: 80px; }
   .tier:hover { border-color: var(--line-strong); transform: translateY(-4px); }
   .tier::before, .tier::after { content: ''; position: absolute; width: 24px; height: 24px; border: 1px solid var(--gold-deep); opacity: 0.5; }
   .tier::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
@@ -155,7 +156,7 @@
       </div>
     </div>
 
-    <div class="tier">
+    <div class="tier" id="personal-growth">
       <div class="tier-label">Personal Growth Consultation</div>
       <h2 class="tier-name">Personal <em>Growth</em></h2>
       <p class="tier-tagline">The deep work for clients focused on the inner life — patterns in relationships, work, identity, the things that keep showing up even when the surface circumstances change.</p>
@@ -177,7 +178,7 @@
       </div>
     </div>
 
-    <div class="tier">
+    <div class="tier" id="physical-health">
       <div class="tier-label">Physical Health Consultation</div>
       <h2 class="tier-name">Physical <em>Health</em></h2>
       <p class="tier-tagline">The deep work for clients focused on physical patterns — fatigue, digestion, sleep, hormonal cycles, autoimmune patterns, recurring symptoms that no one has been able to map.</p>
