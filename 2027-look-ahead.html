@@ -1,0 +1,138 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Look Ahead — Triple Moon Goddess</title>
+{% include head-meta.html title="2027 Look Ahead — Triple Moon Goddess" description="Transits and progressions for 2027, outlining your soul's progress and highlighting future events. Reports and consults with Lisa Hagan." url="/2027-look-ahead.html" %}
+{% include schema-org.html %}
+<style>
+  :root {
+    --gold: #d4af6a;
+    --gold-bright: #e8c989;
+    --gold-deep: #b8945a;
+    --ink: #f5e8d0;
+    --ink-soft: #c9b896;
+    --bg: #0a0608;
+    --bg-deep: #050304;
+    --bg-card: #110a0d;
+    --line: rgba(212, 175, 106, 0.18);
+    --line-strong: rgba(212, 175, 106, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-weight: 300; line-height: 1.6; overflow-x: hidden; position: relative; min-height: 100vh; }
+  body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 15% 20%, rgba(212, 175, 106, 0.08) 0%, transparent 45%), radial-gradient(ellipse at 85% 75%, rgba(184, 148, 90, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(20, 12, 8, 1) 0%, var(--bg) 70%); pointer-events: none; z-index: 0; }
+  body::after { content: ''; position: fixed; inset: 0; background-image: radial-gradient(1px 1px at 23% 17%, rgba(232, 201, 137, 0.8), transparent), radial-gradient(1px 1px at 67% 83%, rgba(232, 201, 137, 0.6), transparent), radial-gradient(1px 1px at 41% 52%, rgba(232, 201, 137, 0.5), transparent), radial-gradient(1px 1px at 89% 11%, rgba(232, 201, 137, 0.7), transparent), radial-gradient(1px 1px at 12% 73%, rgba(232, 201, 137, 0.4), transparent), radial-gradient(1px 1px at 78% 41%, rgba(232, 201, 137, 0.6), transparent), radial-gradient(2px 2px at 56% 29%, rgba(232, 201, 137, 0.9), transparent), radial-gradient(1px 1px at 33% 88%, rgba(232, 201, 137, 0.5), transparent), radial-gradient(1px 1px at 7% 38%, rgba(232, 201, 137, 0.7), transparent), radial-gradient(2px 2px at 94% 62%, rgba(232, 201, 137, 0.8), transparent); background-size: 100% 100%; pointer-events: none; z-index: 0; opacity: 0.7; animation: twinkle 8s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.7; } 50% { opacity: 0.4; } }
+  .container { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 100px 0 72px; text-align: center; }
+  .hero-eyebrow { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; margin-bottom: 28px; opacity: 0; animation: fadeUp 1s ease-out 0.2s forwards; }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: '✦'; margin: 0 14px; color: var(--gold-deep); font-size: 10px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2.6rem, 5.5vw, 4.5rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--gold-bright); margin-bottom: 28px; opacity: 0; animation: fadeUp 1.1s ease-out 0.4s forwards; }
+  .hero h1 em { font-style: italic; color: var(--ink); font-weight: 300; }
+  .hero-lead { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--ink-soft); max-width: 640px; margin: 0 auto; font-weight: 400; line-height: 1.55; opacity: 0; animation: fadeUp 1.2s ease-out 0.6s forwards; }
+  .ornament { margin: 56px auto; width: 200px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; opacity: 0; animation: fadeIn 1.5s ease-out 0.9s forwards; }
+  .ornament::before { content: '☾'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--bg); padding: 0 18px; color: var(--gold); font-size: 18px; }
+  .pricing { padding: 24px 0 80px; display: grid; grid-template-columns: 1fr; gap: 32px; max-width: 720px; margin: 0 auto; }
+  .tier { position: relative; background: linear-gradient(180deg, rgba(20, 12, 8, 0.7) 0%, rgba(10, 6, 8, 0.95) 100%); border: 1px solid var(--line); padding: 48px 40px 40px; backdrop-filter: blur(8px); transition: border-color 0.5s ease, transform 0.5s ease; opacity: 0; animation: fadeUp 1s ease-out 1s forwards; }
+  .tier:nth-child(2) { animation-delay: 1.15s; }
+  .tier:nth-child(3) { animation-delay: 1.3s; }
+  .tier:nth-child(4) { animation-delay: 1.45s; }
+  .tier:nth-child(5) { animation-delay: 1.6s; }
+  .tier:nth-child(6) { animation-delay: 1.75s; }
+  .tier:nth-child(7) { animation-delay: 1.9s; }
+  .tier:hover { border-color: var(--line-strong); transform: translateY(-4px); }
+  .tier::before, .tier::after { content: ''; position: absolute; width: 24px; height: 24px; border: 1px solid var(--gold-deep); opacity: 0.5; }
+  .tier::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+  .tier::after { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+  .tier-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.28em; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; }
+  .tier-name { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 500; color: var(--gold-bright); line-height: 1.15; margin-bottom: 12px; }
+  .tier-name em { font-style: italic; font-weight: 400; color: var(--ink); }
+  .tier-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--ink-soft); margin-bottom: 32px; line-height: 1.5; }
+  .price-block { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 0; margin-bottom: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .price-row-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.22em; color: var(--ink-soft); text-transform: uppercase; }
+  .price-row-value { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--gold-bright); font-weight: 400; }
+  .price-row-value .unit { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; margin-left: 4px; }
+  .price-row-value .savings { display: block; font-size: 0.7rem; font-family: 'Inter', sans-serif; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; text-align: right; }
+  .features { list-style: none; margin-bottom: 36px; }
+  .features li { padding: 11px 0 11px 28px; position: relative; border-bottom: 1px solid var(--line); font-size: 0.95rem; color: var(--ink); line-height: 1.5; }
+  .features li:last-child { border-bottom: none; }
+  .features li::before { content: '✦'; position: absolute; left: 0; top: 11px; color: var(--gold); font-size: 0.75rem; }
+  .quote-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--gold-bright); text-align: center; margin: 0 0 32px 0; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); line-height: 1.5; }
+  .cta-group { display: flex; flex-direction: column; gap: 12px; }
+  .cta { display: block; text-align: center; padding: 16px 28px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: none; transition: all 0.4s ease; }
+  .cta-primary { background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-bright) 100%); color: var(--bg-deep); font-weight: 500; }
+  .cta-primary:hover { background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%); box-shadow: 0 0 32px rgba(212, 175, 106, 0.35); }
+  .cta-secondary { background: transparent; color: var(--gold); border: 1px solid var(--gold-deep); }
+  .cta-secondary:hover { background: rgba(212, 175, 106, 0.08); color: var(--gold-bright); border-color: var(--gold); }
+  .included { margin: 64px 0; padding: 56px 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+  .included h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--gold-bright); margin-bottom: 12px; }
+  .included h2 em { font-style: italic; color: var(--ink); }
+  .included-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--ink-soft); margin-bottom: 48px; font-size: 1.05rem; }
+  .included-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: left; }
+  @media (max-width: 760px) { .included { padding: 40px 24px; } .included-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+  .included-item-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.24em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .included-item-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--ink); line-height: 1.5; }
+  .faq { padding: 32px 0 80px; max-width: 760px; margin: 0 auto; }
+  .faq h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--gold-bright); text-align: center; margin-bottom: 48px; }
+  .faq h2 em { font-style: italic; color: var(--ink); }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 24px 0; }
+  .faq-q { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--gold-bright); margin-bottom: 10px; }
+  .faq-a { color: var(--ink-soft); font-size: 0.98rem; line-height: 1.65; }
+  .footer-note { text-align: center; padding: 40px 0 80px; color: var(--ink-soft); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; }
+  .footer-note a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-deep); padding-bottom: 1px; }
+  .footer-note a:hover { color: var(--gold-bright); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+</style>
+</head>
+<body>
+{% include nav.html active="/2027-look-ahead.html" %}
+
+<div class="container">
+  <section class="hero">
+    <div class="hero-eyebrow">2027 Look Ahead</div>
+    <h1>Your soul&rsquo;s progress<br>in <em>2027</em>.</h1>
+    <p class="hero-lead">Reports and consults on your transits and progressions, outlining your soul&rsquo;s progress and highlighting future events.</p>
+    <div class="ornament"></div>
+  </section>
+
+  <section class="pricing" id="offerings">
+    <div class="tier">
+      <div class="tier-label">Report &amp; Consult</div>
+      <h2 class="tier-name">2027 <em>Look Ahead</em></h2>
+      <p class="tier-tagline">We look at what&rsquo;s ahead: whether a time is good for what you&rsquo;re planning, and possible struggles coming up so you can prepare.</p>
+      <div class="price-block">
+        <div class="price-row"><span class="price-row-label">Year-long report with a one-hour call</span><span class="price-row-value">$150</span></div>
+        <div class="price-row"><span class="price-row-label">12 monthly reports with 30-minute check-ins</span><span class="price-row-value">$550</span></div>
+      </div>
+      <ul class="features">
+        <li>Your 2027 transits and progressions, with their meanings written up by Lisa</li>
+        <li>Calls with Lisa, scheduled with you</li>
+        <li>Your report and a transcript of the call, sent to you after each call</li>
+        <li>Returning customers: a $50 credit</li>
+        <li>New customers: an additional 30-minute full chart reading before your 2027 reading, no charge</li>
+        <li>Your exact birth date, time, and place are required</li>
+      </ul>
+      <div class="cta-group">
+        <a href="mailto:Lisa@TripleMoonGoddess.com?subject=2027%20Look%20Ahead" class="cta cta-primary">Email Lisa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>What we <em>read</em></h2>
+    <div class="faq-item"><div class="faq-q">Transits</div><p class="faq-a">When a moving planet touches a point in your birth chart, that&rsquo;s the sky in conversation with your map &mdash; and you feel it.</p></div>
+    <div class="faq-item"><div class="faq-q">Progressions</div><p class="faq-a">Each day after your birth is read as one year of your life.</p></div>
+    <div class="faq-item"><div class="faq-q">Your birth time</div><p class="faq-a">Reading a chart without a birth time is like watching a movie trailer&mdash;you get the vibe and meet the main characters, so it feels like a Sun-sign horoscope. Your birth time gives me the actual script so I can tell you how the plot plays out.</p></div>
+  </section>
+
+  <p class="footer-note">Astrological interpretation is probabilistic, not predictive.</p>
+</div>
+{% include footer.html %}
+</body>
+</html>

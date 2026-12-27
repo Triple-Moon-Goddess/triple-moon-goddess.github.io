@@ -216,7 +216,7 @@
   }
 </style>
 {% assign about_pages = "/about.html|/training.html|/mission.html|/faq.html|/security.html|/privacy.html|/consumer-health-data.html|/terms.html" | split: "|" %}
-{% assign readings_pages = "/online-readings.html|/readings.html" | split: "|" %}
+{% assign readings_pages = "/2027-look-ahead.html|/triple-moon-year.html|/online-readings.html|/readings.html" | split: "|" %}
 {% assign contact_pages = "/contact.html|/rectification.html" | split: "|" %}
 {% assign events_pages = "/events.html|/recorded.html" | split: "|" %}
 {% assign practitioner_pages = "/practitioners.html|/for-therapists.html|/for-medical-practitioners.html|/for-astrologers.html" | split: "|" %}
@@ -231,6 +231,8 @@
       <li class="tmg-nav-drop">
         <button type="button" class="tmg-nav-drop-btn{% if readings_pages contains include.active %} tmg-nav-drop-current{% endif %}" aria-haspopup="true" aria-expanded="false">Readings</button>
         <ul class="tmg-nav-sub">
+          <li><a class="tmg-nav-link" href="/2027-look-ahead.html"{% if include.active == "/2027-look-ahead.html" %} aria-current="page"{% endif %}>2027 Look Ahead</a></li>
+          <li><a class="tmg-nav-link" href="/triple-moon-year.html"{% if include.active == "/triple-moon-year.html" %} aria-current="page"{% endif %}>The Triple Moon Year</a></li>
           <li><a class="tmg-nav-link" href="/online-readings.html"{% if include.active == "/online-readings.html" %} aria-current="page"{% endif %}>All Online Readings</a></li>
           <li><a class="tmg-nav-link" href="/readings.html"{% if include.active == "/readings.html" %} aria-current="page"{% endif %}>Relationship Reading</a></li>
         </ul>

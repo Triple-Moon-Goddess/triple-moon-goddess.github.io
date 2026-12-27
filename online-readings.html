@@ -47,6 +47,7 @@
   .tier:nth-child(7) { animation-delay: 1.6s; }
   .tier:nth-child(8) { animation-delay: 1.7s; }
   .tier.featured { grid-column: 1 / -1; }
+  .tier[id] { scroll-margin-top: 80px; }
   .tier:hover { border-color: var(--line-strong); transform: translateY(-4px); }
   .tier::before, .tier::after { content: ''; position: absolute; width: 24px; height: 24px; border: 1px solid var(--gold-deep); opacity: 0.5; }
   .tier::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
@@ -172,7 +173,7 @@
       </div>
     </div>
 
-    <div class="tier">
+    <div class="tier" id="personal-question">
       <div class="tier-glyph">&#10039;</div>
       <div class="tier-label">Ask Lisa Directly</div>
       <h2 class="tier-name">Personal <em>Question</em></h2>
