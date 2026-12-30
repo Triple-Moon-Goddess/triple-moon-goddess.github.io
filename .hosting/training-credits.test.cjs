@@ -9,7 +9,7 @@ const credits = [...list.matchAll(/<li>\s*([^<]+?)\s*(?:<span class="school">([^
   .map(([, discipline, teacher]) => [discipline, teacher]);
 
 assert.deepStrictEqual(credits, [
-  ['Psychological astrology', 'Glenn Perry &mdash; Academy of AstroPsychology'],
+  ['Psychological Astrology', 'Glenn Perry &mdash; Academy of AstroPsychology'],
   ['Western herbalism, medical astrology, Ayurveda, and spagyric alchemy',
     'Sajah Popham &mdash; School of Evolutionary Herbalism'],
   ['Traditional medical astrology', 'Judith Hill'],
