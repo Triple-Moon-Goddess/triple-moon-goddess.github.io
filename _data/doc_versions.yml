@@ -80,6 +80,9 @@ security:
     summary: First edition, a two-page PDF.
 
 privacy:
+  - version: v2027-01
+    date: January 2, 2027
+    summary: "Health Journal exports say that tongue photos were read, but not what the AI recorded; you can ask us for that."
   - version: v2026-12
     date: December 27, 2026
     summary: "A return chart report can use a city Lisa types. Only the place name is sent to OpenStreetMap Nominatim to find its coordinates, and the city is not stored."
